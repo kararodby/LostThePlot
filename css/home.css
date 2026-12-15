@@ -1,0 +1,92 @@
+/* Home page only. Loaded after polish.css. */
+html { overflow-x: clip; }
+
+/* ── Hero: mission line + buttons ── */
+.hero-mission {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-size: clamp(17px, 2.4vw, 22px);
+  line-height: 1.5;
+  color: var(--white);
+  max-width: 30em;
+  margin: 28px auto 0;
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+.btn,
+.copy a.btn {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  border: 1px solid var(--red);
+  padding: 13px 20px;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.btn:hover, .copy a.btn:hover { background: var(--red); color: #fff; text-decoration: none; transform: translateY(-1px); }
+.btn-primary, .copy a.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover, .copy a.btn-primary:hover { background: #e23a3a; }
+
+/* ── Cream band (theory of change) ── */
+.band {
+  --gutter: 24px;
+  background: var(--white);
+  color: #2a2a2a;
+  margin: 72px calc(50% - 50vw);
+  padding: 56px 0 60px;
+}
+.band-inner { width: calc(100% - 2 * var(--gutter)); max-width: 700px; margin: 0 auto; }
+.band .steps { margin: 0; padding: 0; border: 0; }
+.band .steps-label { color: #b82323; }
+.band .toc-lead { color: #2a2a2a; }
+.band .step { background: #fff; border-color: #ddd9ce; border-top-color: var(--red); }
+.band .step-title { color: #2a2a2a; }
+.band .step-desc { color: #4d4d4d; }
+.band .toc-note { color: #4d4d4d; }
+.band .toc-note a, .copy .band .toc-note a { color: #b82323; }
+
+/* ── Upcoming talks ── */
+.home-section { margin-top: 64px; }
+.home-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.home-section-head .steps-label { margin-bottom: 0; }
+.more-link, .copy a.more-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: none;
+}
+.more-link:hover, .copy a.more-link:hover { text-decoration: underline; }
+.talk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.talk-card {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 20px;
+  background: var(--gray);
+  border: 1px solid var(--mid);
+  border-left: 4px solid var(--red);
+  padding: 22px;
+  align-items: start;
+}
+.talk-photo { width: 96px; height: 96px; object-fit: cover; object-position: top; filter: grayscale(100%); border: 1px solid #555; }
+.talk-when { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #b0b0b0; margin-bottom: 8px; }
+.talk-title { font-family: 'Bebas Neue', sans-serif; font-size: 25px; letter-spacing: 0.04em; line-height: 1.05; color: var(--white); margin-bottom: 6px; }
+.talk-name { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #b0b0b0; margin-bottom: 16px; }
+.copy .talk-card a.btn { padding: 10px 16px; }
+
+/* ── Past speakers strip ── */
+.people-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.copy a.person, a.person { display: block; text-decoration: none; color: var(--white); }
+.person img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; filter: grayscale(100%); border: 1px solid #555; display: block; transition: filter 0.2s, transform 0.2s; }
+.person:hover img { filter: grayscale(0%); transform: translateY(-3px); }
+.person-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.05em; line-height: 1.1; margin-top: 10px; color: var(--white); }
+.person-num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--red); }
+
+@media (max-width: 560px) {
+  .band { --gutter: 24px; }
+  .talk-card { grid-template-columns: 72px 1fr; gap: 14px; padding: 18px; }
+  .talk-photo { width: 72px; height: 72px; }
+  .people-grid { grid-template-columns: repeat(2, 1fr); }
+}

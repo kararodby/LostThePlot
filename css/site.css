@@ -1,0 +1,152 @@
+/* Lost the Plot: shared base styles (reset, colors, nav, footer).
+   Page-specific styles stay in each page. Edit here to change every page at once. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+--black: #2a2a2a;
+--white: #f2f0eb;
+--red: #d42b2b;
+--gray: #333333;
+--mid: #444444;
+}
+
+html { background: var(--black); color: var(--white); }
+
+nav {
+position: sticky;
+top: 0;
+z-index: 100;
+background: var(--black);
+border-bottom: 1px solid var(--mid);
+padding: 0 40px;
+}
+
+nav ul {
+max-width: 780px;
+margin: 0 auto;
+list-style: none;
+display: flex;
+gap: 32px;
+align-items: center;
+justify-content: center;
+height: 48px;
+}
+
+.nav-item { position: relative; }
+
+.nav-label {
+font-family: 'IBM Plex Mono', monospace;
+font-size: 14px;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: #a3a3a3;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 5px;
+height: 48px;
+transition: color 0.15s;
+user-select: none;
+}
+
+.nav-label:hover { color: var(--white); }
+
+.nav-label.active { color: var(--red); }
+
+.nav-label::after { content: '▾'; font-size: 11px; }
+
+.dropdown {
+display: none;
+position: absolute;
+top: 48px;
+left: 50%;
+transform: translateX(-50%);
+background: var(--black);
+border: 1px solid var(--mid);
+border-top: 2px solid var(--red);
+min-width: 210px;
+z-index: 200;
+}
+
+.dropdown a {
+display: block;
+padding: 10px 16px;
+font-family: 'IBM Plex Mono', monospace;
+font-size: 14px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: #a3a3a3;
+text-decoration: none;
+transition: color 0.15s, background 0.15s;
+}
+
+.dropdown a:hover { color: var(--white); background: var(--gray); }
+
+.dropdown a.active { color: var(--red); }
+
+@media (hover: hover) { .nav-item:hover .dropdown { display: block; } }
+.nav-item.open .dropdown { display: block; }
+
+body {
+font-family: 'IBM Plex Serif', Georgia, serif;
+background: var(--black);
+max-width: 780px;
+margin: 0 auto;
+padding: 60px 40px 80px;
+}
+
+.disclaimer {
+flex-basis: 100%;
+margin-top: 8px;
+padding-top: 16px;
+border-top: 1px solid var(--mid);
+font-family: 'IBM Plex Mono', monospace;
+font-size: 12px;
+letter-spacing: 0.08em;
+line-height: 1.7;
+color: #a3a3a3;
+}
+
+footer {
+margin-top: 56px;
+padding-top: 24px;
+border-top: 2px solid var(--red);
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+footer .footer-brand {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 22px;
+letter-spacing: 0.12em;
+color: var(--red);
+}
+
+footer .footer-meta {
+font-family: 'IBM Plex Mono', monospace;
+font-size: 12px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: #a3a3a3;
+text-align: right;
+}
+
+.page-title h1 {
+font-family: 'Bebas Neue', sans-serif;
+font-size: clamp(48px, 8vw, 72px);
+letter-spacing: 0.04em;
+color: var(--white);
+line-height: 1;
+}
+
+footer .footer-email {
+  color: var(--red);
+  text-transform: none;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+footer .footer-email:hover { text-decoration: underline; }

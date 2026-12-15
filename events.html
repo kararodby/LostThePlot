@@ -22,98 +22,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>In-Person & Co-Sponsored Events — Lost the Plot</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/site.css?v=1" />
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black: #2a2a2a;
-    --white: #f2f0eb;
-    --red: #d42b2b;
-    --gray: #333333;
-    --mid: #444444;
-  }
-
-  html { background: var(--black); color: var(--white); }
-
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--black);
-    border-bottom: 1px solid var(--mid);
-    padding: 0 40px;
-  }
-
-
-  nav ul {
-    max-width: 780px;
-    margin: 0 auto;
-    list-style: none;
-    display: flex;
-    gap: 32px;
-    align-items: center;
-    justify-content: center;
-    height: 48px;
-  }
-
-  .nav-item { position: relative; }
-
-  .nav-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 14px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #888;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    height: 48px;
-    transition: color 0.15s;
-    user-select: none;
-  }
-
-  .nav-label:hover { color: var(--white); }
-  .nav-label.active { color: var(--red); }
-  .nav-label::after { content: '▾'; font-size: 9px; }
-
-  .dropdown {
-    display: none;
-    position: absolute;
-    top: 48px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--black);
-    border: 1px solid var(--mid);
-    border-top: 2px solid var(--red);
-    min-width: 210px;
-    z-index: 200;
-  }
-
-  .dropdown a {
-    display: block;
-    padding: 10px 16px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 14px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: #888;
-    text-decoration: none;
-    transition: color 0.15s, background 0.15s;
-  }
-
-  .dropdown a:hover { color: var(--white); background: var(--gray); }
-  .dropdown a.active { color: var(--red); }
-  .nav-item:hover .dropdown { display: block; }
-
-  body {
-    font-family: 'IBM Plex Serif', Georgia, serif;
-    background: var(--black);
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 60px 40px 80px;
-  }
-
   .page-title {
     margin-top: 52px;
     margin-bottom: 52px;
@@ -141,12 +51,11 @@
   .no-events {
     font-family: 'IBM Plex Serif', Georgia, serif;
     font-size: 15px;
-    color: #666;
+    color: #a3a3a3;
     font-style: italic;
     margin-bottom: 64px;
   }
 
-  /* ── UPCOMING EVENT CARDS ── */
   .upcoming {
     background: var(--gray);
     border: 1px solid var(--mid);
@@ -157,7 +66,7 @@
 
   .upcoming-label {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--red);
@@ -192,7 +101,7 @@
     font-family: 'IBM Plex Serif', Georgia, serif;
     font-size: 15px;
     line-height: 1.78;
-    color: #888;
+    color: #a3a3a3;
     margin-top: 20px;
   }
 
@@ -203,7 +112,6 @@
 
   .event-desc a:hover { text-decoration: underline; }
 
-  /* ── PAST EVENT ENTRIES ── */
   .event-entry {
     display: grid;
     grid-template-columns: 80px 1fr;
@@ -231,10 +139,10 @@
 
   .event-date-left {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #666;
+    color: #a3a3a3;
     line-height: 1.5;
   }
 
@@ -251,10 +159,10 @@
 
   .event-info-meta {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #666;
+    color: #a3a3a3;
     margin-bottom: 10px;
   }
 
@@ -291,7 +199,7 @@
 
   .event-link {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--red);
@@ -299,45 +207,6 @@
   }
 
   .event-link:hover { text-decoration: underline; }
-
-  .disclaimer {
-    flex-basis: 100%;
-    margin-top: 8px;
-    padding-top: 16px;
-    border-top: 1px solid var(--mid);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    line-height: 1.7;
-    color: #888;
-  }
-
-  footer {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 2px solid var(--red);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  footer .footer-brand {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 0.12em;
-    color: var(--red);
-  }
-
-  footer .footer-meta {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #666;
-    text-align: right;
-  }
 
   @media (max-width: 560px) {
     body { padding: 40px 24px 60px; }
@@ -347,6 +216,8 @@
     footer .footer-meta { text-align: left; }
   }
 </style>
+<link rel="stylesheet" href="css/polish.css?v=1" />
+<script src="js/polish.js?v=1" defer></script>
 </head>
 <body>
 
@@ -397,7 +268,7 @@
       <div class="event-left">
         <div class="event-num">Nov<br>2026</div>
         <div class="event-date-left">DegrowUS<br>Webinar<br>Series</div>
-        <a href="https://www.youtube.com/watch?v=VumCcDpp1Yk" target="_blank" style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); text-decoration: none; line-height: 1.5;">View<br>Recording<br>→</a>
+        <a href="https://www.youtube.com/watch?v=VumCcDpp1Yk" target="_blank" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); text-decoration: none; line-height: 1.5;">View<br>Recording<br>→</a>
       </div>
       <div class="event-info">
         <div class="event-info-title">Degrowth in the "Mainstream" Environmental Movement</div>
@@ -423,7 +294,7 @@
         <br><br>These trends have only heightened over the last 50+ years with the rise of neoliberal politics. Since AI is a virtually brand new industry with the potential to significantly change society for better or worse, now is the time to break the cycle by slowing down and designing guardrails that limit unintended consequences, externalities, and direct harm, instead centering societal wellbeing. This is particularly important for mitigating the climate implications of the AI industry, which have the potential to accelerate climate change significantly in the coming decades.
         <br><br>This talk was a part of the 2026 Token Institute Film Conference, a cultural conversation built around collections of short films created with AI tools interspersed with discussions on the ethical evolution of this industry.</div>
         <a class="event-link" href="https://tokenfilmfest.org/conference" target="_blank">Event page →</a>
-        <!-- <img class="event-photo" src="eventimages/TOKEN-event.jpg" alt="Token Institute event photo" /> -->
+        <!-- <img loading="lazy" class="event-photo" src="eventimages/TOKEN-event.jpg" alt="Token Institute event photo" /> -->
       </div>
     </div>
 
@@ -432,7 +303,7 @@
       <div class="event-left">
         <div class="event-num">Sep<br>2026</div>
         <div class="event-date-left">Chicago<br>Venture<br>Week</div>
-        <a href="https://www.youtube.com/watch?v=rjA6e0Gai0c" target="_blank" style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); text-decoration: none; line-height: 1.5;">View<br>Recording<br>→</a>
+        <a href="https://www.youtube.com/watch?v=rjA6e0Gai0c" target="_blank" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); text-decoration: none; line-height: 1.5;">View<br>Recording<br>→</a>
       </div>
       <div class="event-info">
         <div class="event-info-title">The Patience Deficit: Rethinking Capital for Climate Tech</div>
@@ -441,7 +312,7 @@
         <div class="event-info-desc">Climate change is a generation-defining challenge. The magnitude of need for first-of-a-kind solutions makes the venture capital (VC) model an obvious choice for funding climate technologies and services. However, is the traditional venture capital model actually suited to find success in climate tech? If not, are we relying too much on the venture model to solve climate change?
         <br><br>Kara Rodby led a presentation and fireside chat with <a href="https://www.linkedin.com/in/michelle-carr-64979a/" target="_blank">Michelle Carr</a> (CEO, <a href="https://evergreeninno.org/" target="_blank">Evergreen Climate Innovations</a>) and <a href="https://www.linkedin.com/in/matt-orsagh-a1b8417/" target="_blank">Matt Orsagh</a> (co-founder, <a href="https://www.arketa-institute.org/" target="_blank">Arketa Institute</a>), exploring the opportunities and challenges of alternative financing models to VC for climate hardware.</div>
         <a class="event-link" href="https://givebutter.com/climate-finance" target="_blank">Event page →</a>
-        <img class="event-photo" src="eventimages/CAMevent.png" alt="The Patience Deficit event photo" />
+        <img loading="lazy" class="event-photo" src="eventimages/CAMevent.png" alt="The Patience Deficit event photo" />
       </div>
     </div>
 
@@ -457,7 +328,7 @@
         <div class="event-info-meta">Co-Sponsor: <a href="https://www.degrowthinstitute.org/" target="_blank">Degrowth Institute</a></div>
         <div class="event-info-desc">Lost The Plot co-hosted with Chicago's own Degrowth Institute (DGI) for a Chicago Climate Week event. With presentations from DGI's Jason Barahona Rosales and circular economy specialist Madeleine Sullivan, we talked about the fundamentals of degrowth and then applied the theory to the concept of the circular economy. This exercise helped exemplify how well-meaning sustainability initiatives may still miss the point — a key theme of Lost The Plot — and in this case can be fortified by the challenge to growth. With over 40 attendees, including a good handful that hadn't ever interacted with degrowth concepts before, we achieved our goal of engaging people in honest and unique conversations about real climate action.</div>
         <a class="event-link" href="https://www.zeffy.com/en-US/ticketing/chicago-climate-week-degrowth-a-just-transtion-to-a-smaller-global-economy" target="_blank">Event page →</a>
-        <img class="event-photo" src="eventimages/CCWevent.jpg" alt="Chicago Climate Week event photo" />
+        <img loading="lazy" class="event-photo" src="eventimages/CCWevent.jpg" alt="Chicago Climate Week event photo" />
       </div>
     </div>
 
@@ -465,7 +336,7 @@
 
   <footer>
     <div class="footer-brand">Lost the Plot</div>
-    <div class="footer-meta">Monthly · Fridays · 12 - 1 PM CT<br>A Seminar Series on the State of the Climate</div>
+    <div class="footer-meta">Honest conversations about the climate crisis<br>Contact: <a class="footer-email" href="mailto:kararodby@gmail.com">kararodby@gmail.com</a></div>
     <div class="disclaimer">Lost the Plot is an independent project. It is not affiliated with, endorsed by, or representative of the views of any employer or organization of its founder or speakers.</div>
   </footer>
 

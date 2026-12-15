@@ -12,108 +12,18 @@
 </script>
 
 <!-- Open Graph meta tags -->
-<meta property="og:title" content="Lost the Plot — A Climate Initiative" />
-<meta property="og:description" content="A climate initiative bringing together professionals to talk honestly about the state of the climate." />
+<meta property="og:title" content="Lost the Plot — Honest Conversations About the Climate Crisis" />
+<meta property="og:description" content="A space for climate professionals and anyone curious to talk honestly about what's being done, and what isn't, to build a just transition." />
 <meta property="og:url" content="https://lost-the-plot.com" />
 <meta property="og:image" content="https://lost-the-plot.com/logos/LTP Logo PNG.png" />
 <link rel="icon" type="image/png" href="logos/LTP mini letter logo.png" />
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Lost the Plot — A Climate Initiative</title>
+<title>Lost the Plot — Honest Conversations About the Climate Crisis</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/site.css?v=1" />
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black: #2a2a2a;
-    --white: #f2f0eb;
-    --red: #d42b2b;
-    --gray: #333333;
-    --mid: #444444;
-  }
-
-  html { background: var(--black); color: var(--white); }
-
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--black);
-    border-bottom: 1px solid var(--mid);
-    padding: 0 40px;
-  }
-
-  nav ul {
-    max-width: 780px;
-    margin: 0 auto;
-    list-style: none;
-    display: flex;
-    gap: 32px;
-    align-items: center;
-    justify-content: center;
-    height: 48px;
-  }
-
-  .nav-item { position: relative; }
-
-  .nav-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 14px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #888;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    height: 48px;
-    transition: color 0.15s;
-    user-select: none;
-  }
-
-  .nav-label:hover { color: var(--white); }
-  .nav-label.active { color: var(--red); }
-  .nav-label::after { content: '▾'; font-size: 9px; }
-
-  .dropdown {
-    display: none;
-    position: absolute;
-    top: 48px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--black);
-    border: 1px solid var(--mid);
-    border-top: 2px solid var(--red);
-    min-width: 210px;
-    z-index: 200;
-  }
-
-  .dropdown a {
-    display: block;
-    padding: 10px 16px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 14px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: #888;
-    text-decoration: none;
-    transition: color 0.15s, background 0.15s;
-  }
-
-  .dropdown a:hover { color: var(--white); background: var(--gray); }
-  .dropdown a.active { color: var(--red); }
-  .nav-item:hover .dropdown { display: block; }
-
-  body {
-    font-family: 'IBM Plex Serif', Georgia, serif;
-    background: var(--black);
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 60px 40px 80px;
-  }
-
-  /* ── HERO ── */
   .hero {
     text-align: center;
     padding: 48px 0 36px;
@@ -191,7 +101,6 @@
     color: var(--white);
   }
 
-  /* ── BODY COPY ── */
   .copy {
     font-size: clamp(16px, 2vw, 19px);
     line-height: 1.82;
@@ -207,52 +116,15 @@
 
   .copy a:hover { text-decoration: underline; }
 
-  /* ── FOOTER ── */
-  .disclaimer {
-    flex-basis: 100%;
-    margin-top: 8px;
-    padding-top: 16px;
-    border-top: 1px solid var(--mid);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    line-height: 1.7;
-    color: #888;
-  }
-
-  footer {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 2px solid var(--red);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  footer .footer-brand {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 0.12em;
-    color: var(--red);
-  }
-
-  footer .footer-meta {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #666;
-    text-align: right;
-  }
-
   @media (max-width: 500px) {
     body { padding: 40px 24px 60px; }
     footer { flex-direction: column; align-items: flex-start; }
     footer .footer-meta { text-align: left; }
   }
 </style>
+<link rel="stylesheet" href="css/polish.css?v=1" />
+<link rel="stylesheet" href="css/home.css?v=1" />
+<script src="js/polish.js?v=1" defer></script>
 </head>
 <body>
 
@@ -289,23 +161,92 @@
     <span class="logo-plot">PLOT</span>
     <div class="tagline-row">
       <div class="tagline-arrow"></div>
-      <span class="tagline">A Climate Initiative</span>
+      <span class="tagline">Honest conversations about the climate crisis</span>
       <div class="tagline-arrow right"></div>
+    </div>
+    <p class="hero-mission">A space to look honestly at what's being done, what isn't, and what it would take to build a just transition.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="speakers.html">Upcoming talks</a>
+      <a class="btn" href="past-speakers.html">Watch past talks</a>
     </div>
   </header>
 
   <main class="copy">
-    <p><strong>Lost the Plot</strong> is a climate initiative founded by <a href="about.html">Kara Rodby</a> in Chicago.</p>
+    <p><strong>Lost the Plot</strong> is an independent climate project founded by <a href="about.html">Kara Rodby</a> in Chicago.</p>
 
     <p>We bring together professionals working in and around climate to do something most of our careers don't make space for: talk honestly about the state of the climate, question the premises of our work, and build community around the hard conversations that mainstream climate discourse tends to avoid.</p>
 
     <p>Lost the Plot takes the form of a monthly virtual seminar series, in-person events, and collaborations with aligned organizations. What unites it all is a commitment to critical thinking over comfort, and a belief that naming what isn't working is a necessary first step toward building something that does.
       Read more about the purpose of this initiative through our <a href="goals.html">goals</a> and the seminar series' <a href="manifesto.html">manifesto.</a> </p>
+
+    <section class="band">
+      <div class="band-inner">
+    <section class="steps">
+      <div class="steps-label">Theory of change</div>
+      <p class="toc-lead">Lost the Plot exists to normalize, and make space for, radically honest conversations about the climate crisis. In the corporate climate world, those conversations can feel artificially taboo.</p>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-title">Make space</div>
+          <div class="step-desc">We create room for honest conversation about the climate crisis, among climate professionals and anyone else who wants to join.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-title">Look honestly</div>
+          <div class="step-desc">We examine what is being done, and what is not, to bring about a just transition, and what our own part in that is or isn't.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-title">Draw the line at integrity</div>
+          <div class="step-desc">Not everyone can have a values-aligned career. But we can be openly honest about which activities protect the status quo and which push for the real change a just, sustainable world requires.</div>
+        </div>
+      </div>
+      <p class="toc-note">Our content is meant for climate professionals, and always written to be equally accessible to someone new to climate and to a late-career expert. <a href="goals.html">Read our goals →</a></p>
+    </section>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="steps-label">What we do</div>
+      <div class="activities">
+        <a class="activity" href="speakers.html">
+          <div class="activity-icon"><svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="21" rx="2"/><path d="M16 13.5v8l7-4z"/><path d="M14 34h12M20 28v6"/></svg></div>
+          <div class="activity-title">The Seminar Series</div>
+          <div class="activity-desc">Monthly virtual talks on the state of the climate. Free, and every one is recorded.</div>
+          <div class="activity-more">Speakers →</div>
+        </a>
+        <a class="activity" href="events.html">
+          <div class="activity-icon"><svg viewBox="0 0 40 40"><path d="M20 36s-11-10.2-11-18a11 11 0 0 1 22 0c0 7.8-11 18-11 18z"/><circle cx="20" cy="18" r="4"/></svg></div>
+          <div class="activity-title">Collaborative &amp; In-Person Events</div>
+          <div class="activity-desc">Co-hosted and in-person events with aligned organizations.</div>
+          <div class="activity-more">Events →</div>
+        </a>
+        <a class="activity" href="articles.html">
+          <div class="activity-icon"><svg viewBox="0 0 40 40"><path d="M7 33l2-8L27 7l6 6-18 18z"/><path d="M23 11l6 6M7 33l8-2"/></svg></div>
+          <div class="activity-title">Writing</div>
+          <div class="activity-desc">Commentary on the state of climate tech and the climate movement.</div>
+          <div class="activity-more">Articles →</div>
+        </a>
+        <!-- TO ADD A NEW PANEL (e.g. the conference): copy the block below, remove the comment markers, and edit the text and link.
+        <a class="activity" href="conference.html">
+          <div class="activity-icon"><svg viewBox="0 0 40 40"><circle cx="13" cy="14" r="4.5"/><circle cx="27" cy="14" r="4.5"/><path d="M4 33c0-5.5 4-9 9-9s9 3.5 9 9M18 33c0-5.5 4-9 9-9s9 3.5 9 9"/></svg></div>
+          <div class="activity-title">The Conference</div>
+          <div class="activity-desc">One or two sentences about it.</div>
+          <div class="activity-more">Learn more →</div>
+        </a>
+        -->
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="steps-label">Get in touch</div>
+      <p class="contact-line">Interested in sponsoring or collaborating on an event? Reach out to Kara Rodby at <a href="mailto:kararodby@gmail.com">kararodby@gmail.com</a>.</p>
+    </section>
   </main>
 
   <footer>
     <div class="footer-brand">Lost the Plot</div>
-    <div class="footer-meta">A Climate Initiative</div>
+    <div class="footer-meta">Honest conversations about the climate crisis<br>Contact: <a class="footer-email" href="mailto:kararodby@gmail.com">kararodby@gmail.com</a></div>
     <div class="disclaimer">Lost the Plot is an independent project. It is not affiliated with, endorsed by, or representative of the views of any employer or organization of its founder or speakers.</div>
   </footer>
 
